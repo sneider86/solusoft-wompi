@@ -1,0 +1,86 @@
+.content_form_wompi select{
+  width: 300px;
+}
+
+.content_form_wompi input{
+  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  height: 38px;
+}
+.content_form_wompi .field{
+  margin-bottom: 10px;
+}
+
+.content_form_wompi .field.expire > div{
+  width: 49%;
+  display: inline-block;
+}
+
+.content_form_wompi .field.expire > div.date{
+  vertical-align: top;
+}
+
+.content_form_wompi .field.expire > div.date > div > div{
+  width: 100px;
+  display: inline-block;
+}
+
+.content_form_wompi .field.identification > div > div{
+  display: inline-block;
+}
+
+.content_form_wompi .field.identification > div .typedoc{
+  width: 100px;
+}
+
+.content_form_wompi .field.expire > div select{
+  width: 100px;
+}
+
+.card-input {
+  position: relative;
+  width: 300px;
+}
+
+#card-number {
+  width: 100%;
+  padding-right: 50px;
+}
+
+#card-logo {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  width: 40px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.content_form_wompi .solusoft_wompi_acceptance input[type="checkbox"]{
+  height: 19px;
+}
+
+.checkout-index-index div[name="shippingAddress.company"],
+.checkout-index-index div[name="shippingAddress.street.1"]{
+  display: none;
+}
+
+.logo-visa{
+  background-image:url(assets/cards/visa.svg);
+}
+.logo-master{
+  background-image:url(assets/cards/mastercard.svg);
+}
+.logo-discover{
+  background-image:url(assets/cards/discover.svg);
+}
+.logo-amex{
+  background-image:url(assets/cards/american-express.svg);
+}
+.logo-diners{
+  background-image:url(assets/cards/diners.svg);
+}
+.logo-generic{
+  background-image:url(assets/generic/card-generic.svg);
+}

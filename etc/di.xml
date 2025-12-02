@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Solusoft\Wompi\Logger\Logger">
+		<arguments>
+			<argument name="name" xsi:type="string">SolusoftWompi</argument>
+			<argument name="handlers"  xsi:type="array">
+				<item name="system" xsi:type="object">Solusoft\Wompi\Logger\Handler</item>
+			</argument>
+		</arguments>
+	</type>
+
+	<type name="Magento\Payment\Model\Config">
+        <arguments>
+            <argument name="methods" xsi:type="array">
+                <item name="example_payment" xsi:type="string">Solusoft\Wompi\Model\Payment\Wompi</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

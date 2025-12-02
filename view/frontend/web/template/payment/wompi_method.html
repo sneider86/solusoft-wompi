@@ -1,0 +1,166 @@
+<div class="payment-method" data-bind="css: {'_active': (getCode() == isChecked())}">
+    <div class="payment-method-title field choice">
+        <input type="radio"
+               name="payment[method]"
+               class="radio"
+
+               data-bind="attr: {'id': getCode()}, value: getCode(), checked: isChecked, click: selectPaymentMethod, visible: isRadioButtonVisible()"/>
+            <label class="label" data-bind="attr: {'for': getCode()}">
+                <span data-bind="text: getTitle()"></span>
+                <br>
+            </label>
+    </div>
+
+    <div class="payment-method-content">
+        <!-- ko foreach: getRegion('messages') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+        <div class="payment-method-billing-address">
+            <!-- ko foreach: $parent.getRegion(getBillingAddressFormName()) -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+
+        <div class="content_form_wompi" data-bind="afterRender: aceptance" >
+            <form id="frmwompi" class="form" data-validate="{}">
+                <div class="field">
+                    <select
+                        name="selectType"
+                        data-bind="value: selectType"
+                        class="required-entry"
+                        data-validate='{"required":true}'
+                        >
+                        <option value="">Seleccione una opción</option>
+                        <option value="CARD">Tarjeta Credíto/Debíto</option>
+                    </select>
+                </div>
+                <div class="data_card field">
+                    <label>Número de la tarjeta</label>
+                    <div class="card-input">
+                        <input id="card-number"
+                            name="card-number"
+                            class="required-entry"
+                            data-validate='{"required":true, "minlength": 12, "maxlength": 18}'
+                            data-bind="value: carNumber,valueUpdate: 'input', event: { input: inputCard }" 
+                            type="text" 
+                            placeholder="" />
+                        <div id="card-logo" class=""></div>
+                    </div>
+                </div>
+                <div class="field card_holder">
+                    <label>Nombre en la tarjeta</label>
+                    <div class="card-holder">
+                        <input id="card-holder"
+                            name="card-holder"
+                            data-bind="value: carHolder,valueUpdate: 'input'" 
+                            type="text"
+                            class="required-entry"
+                            data-validate='{"required":true}'
+                            placeholder="" />
+                    </div>
+                </div>
+                <div class="field expire">
+                    <div class="date">
+                        <label>Expira el</label>
+                        <div>
+                            <div>
+                                <select id="card_month"
+                                    name="card_month"
+                                    data-bind="value: selectMonth"
+                                    class="required-entry"
+                                    data-validate='{"required":true}'
+                                    >
+                                    <option>Mes</option>
+                                </select>
+                            </div>
+                            <div>
+                                <select id="card_year"
+                                    name="card_year"
+                                    data-bind="value: selectYear"
+                                    class="required-entry"
+                                    data-validate='{"required":true}'
+                                >
+                                    <option value="">Año</option>
+                                </select>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div>
+                        <label>CVC(Codigo de Seguridad)</label>
+                        <div>
+                            <input 
+                                type="password" 
+                                name="password"
+                                class="required-entry"
+                                data-validate='{"required":true, "minlength": 3, "maxlength": 4}'
+                                data-bind="value: inputCvc,valueUpdate: 'input'" 
+                                placeholder="" />
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="field identification">
+                    <label>Identificación del tarjetahabiente</label>
+                    <div>
+                        <div>
+                            <select 
+                                name="typedoc"
+                                class="typedoc required-entry"
+                                data-bind="value: typeDoc"
+                                data-validate='{"required":true}'
+                            >
+                                <option value="">Tipo</option>
+                                <option value="CC">Cédula de ciudadanía</option>
+                                <option value="CR">Registro Civil</option>
+                                <option value="TE">Tarjeta de de extranjería</option>
+                                <option value="CE">Cédula de extranjería</option>
+                                <option value="NIT">Número de Identificación Tributaria</option>
+                                <option value="PP">Pasaporte</option>
+                                <option value="TI">Tarjeta de Identidad</option>
+                                <option value="DNI">Documento Nacional de Identidad</option>
+                                <option value="RG">Registro General</option>
+                                <option value="OTHER">Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input 
+                                name="numdoc"
+                                type="text" 
+                                data-bind="value: inputDoc,valueUpdate: 'input'"
+                                class="required-entry"
+                                data-validate='{"required":true}'
+                                placeholder="Numero de Documento" />
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="field installments">
+                    <label>Número de cuotas</label>
+                    <div class="">
+                        <select id="installments"
+                            name="installments"
+                            data-bind="value: selectInstallments"
+                            class="required-entry"
+                            data-validate='{"required":true}'
+                        ></select>
+                    </div>
+                </div>
+                <div class="solusoft_wompi_acceptance"></div>
+            </form>
+        </div>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button class="action primary checkout"
+                        type="submit"
+                        
+                        data-bind="
+                        click: placeOrder,
+                        attr: {title: $t('Place Order')}
+                        ">
+                    <span data-bind="i18n: 'Place Order'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

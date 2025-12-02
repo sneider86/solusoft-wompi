@@ -1,0 +1,9 @@
+{
+    "sales_order": {
+        "column": {
+            "wompi_status": true,
+            "wompi_transaction_id": true,
+            "wompi_retry": true
+        }
+    }
+}

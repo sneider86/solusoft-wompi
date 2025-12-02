@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <solusoft_wompi>
+                <active>1</active>
+                <model>Solusoft\Wompi\Model\Payment\Wompi</model>
+                <order_status>payment_review</order_status>
+                <payment_action>authorize</payment_action>
+                <title>Solusoft Wompi</title>
+                <allowspecific>0</allowspecific>
+            </solusoft_wompi>
+        </payment>
+    </default>
+</config>

@@ -1,0 +1,20 @@
+{
+    "name": "solusoft/module-solusoft-wompi",
+    "description": "wompi",
+    "require": {
+        "php": ">=8.3"
+    },
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Solusoft\\Wompi\\": ""
+        }
+    }
+}

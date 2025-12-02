@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Magento\Checkout\Model\ConfigProviderComposite">
+        <arguments>
+            <argument name="configProviders" xsi:type="array">
+                <item name="example_payment" xsi:type="object">
+                    Solusoft\Wompi\Model\Ui\ConfigProvider
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="example_payment_renderer" type="Magento\Payment\Block\Form">
+        <arguments>
+            <argument name="template" xsi:type="string">
+                Solusoft_Wompi::payment/wompi_method.html
+            </argument>
+        </arguments>
+    </virtualType>
+
+</config>
